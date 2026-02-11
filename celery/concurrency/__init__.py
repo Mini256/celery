@@ -22,6 +22,7 @@ except ImportError:
     pass
 else:
     ALIASES['threads'] = 'celery.concurrency.thread:TaskPool'
+    ALIASES['asyncio'] = 'celery.concurrency.asyncio:TaskPool'
 #
 # Allow for an out-of-tree worker pool implementation. This is used as follows:
 #
