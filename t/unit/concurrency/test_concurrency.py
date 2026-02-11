@@ -181,6 +181,7 @@ class test_get_available_pool_names:
             'solo',
             'processes',
             'threads',
+            'asyncio',
             'custom',
         )
         with patch.dict(sys.modules, {'concurrent.futures': Mock()}):

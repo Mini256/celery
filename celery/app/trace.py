@@ -3,6 +3,7 @@
 This module defines how the task execution is traced:
 errors are recorded, handlers are applied and so on.
 """
+import asyncio
 import logging
 import os
 import sys
@@ -477,6 +478,8 @@ def build_tracer(name, task, loader=None, hostname=None, store_errors=True,
                         task_before_start(uuid, args, kwargs)
 
                     R = retval = fun(*args, **kwargs)
+                    if asyncio.iscoroutine(retval):
+                        R = retval = asyncio.run(retval)
                     state = SUCCESS
                 except Reject as exc:
                     I, R = Info(REJECTED, exc), ExceptionInfo(internal=True)

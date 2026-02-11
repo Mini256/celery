@@ -1,4 +1,5 @@
 """Task implementation: request context and the task base class."""
+import asyncio
 import sys
 
 from billiard.einfo import ExceptionInfo, ExceptionWithTraceback
@@ -408,7 +409,10 @@ class Task:
         _task_stack.push(self)
         self.push_request(args=args, kwargs=kwargs)
         try:
-            return self.run(*args, **kwargs)
+            result = self.run(*args, **kwargs)
+            if asyncio.iscoroutine(result):
+                result = asyncio.run(result)
+            return result
         finally:
             self.pop_request()
             _task_stack.pop()
